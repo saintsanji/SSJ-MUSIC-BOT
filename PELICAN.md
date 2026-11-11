@@ -19,8 +19,9 @@ Set the egg variables in the server's Startup configuration:
 - `NODELINK_PORT`: NodeLink server port, default `3000` to match this project's NodeLink setup.
 - `NODELINK_PASS`: the NodeLink server password.
 - `NODELINK_SECURE`: `true` when NodeLink uses TLS/WSS; otherwise `false`.
-- `GITHUB_REPOSITORY`: public bot repository in `owner/repository` format. Defaults to `saintsanji/SJJ-MUSIC-ROBOT`.
-- `GITHUB_REF`: bot branch or tag to install. Defaults to the `v0.3.0` release tag.
+- `IDLE_DISCONNECT_SECONDS`: how long the bot stays in voice after the queue empties; defaults to `300` seconds (5 minutes). Set to `0` to disconnect immediately. Allowed range: `0`–`2147483`.
+- `GITHUB_REPOSITORY`: public bot repository in `owner/repository` format. Defaults to `saintsanji/SSJ-MUSIC-BOT`.
+- `GITHUB_REF`: bot branch or tag to install. Defaults to the `v1.0.0` release tag.
 - `NODELINK_SOURCE_REPOSITORY`: embedded NodeLink repository, used for Option A. Defaults to `PerformanC/NodeLink`.
 - `NODELINK_SOURCE_REF`: embedded NodeLink branch or tag. Defaults to the upstream `dev` branch.
 
@@ -44,3 +45,5 @@ For a later release, create and push a Git tag, set `GITHUB_REF` to that tag, an
 ## Multiple Discord servers
 
 One bot process can serve multiple Discord guilds. Do not run several copies with the same bot token for horizontal scaling unless the application is deliberately configured for Discord sharding; ordinary duplicate gateway sessions can disconnect or conflict with each other. Each Pelican server should normally use a distinct bot application/token if it is an independent instance.
+
+The Docker Compose `CONTAINER_NAME` setting does not apply to Pelican. Name and manage the container through the panel's server configuration.

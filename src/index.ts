@@ -41,7 +41,7 @@ export class MusicBot extends Client {
                     destroyPlayer: true
                 },
                 onEmptyQueue: {
-                    destroyAfterMs: 0
+                    destroyAfterMs: appConfig.idleDisconnectSeconds * 1000
                 }
             }
         });

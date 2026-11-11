@@ -95,19 +95,28 @@
       "rules": "required|in:true,false"
     },
     {
+      "name": "Idle Disconnect Delay (seconds)",
+      "description": "How long to stay in voice after the queue becomes empty. Set to 0 to disconnect immediately.",
+      "env_variable": "IDLE_DISCONNECT_SECONDS",
+      "default_value": "300",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|min:0|max:2147483"
+    },
+    {
       "name": "GitHub Repository",
       "description": "Public GitHub repository in owner/repository format; change this when using a fork.",
       "env_variable": "GITHUB_REPOSITORY",
-      "default_value": "saintsanji/SJJ-MUSIC-ROBOT",
+      "default_value": "saintsanji/SSJ-MUSIC-BOT",
       "user_viewable": true,
       "user_editable": true,
       "rules": "required|string|min:3|max:200"
     },
     {
       "name": "Git Ref",
-      "description": "Branch or tag to install. Defaults to v0.3.0 for a reproducible release install.",
+      "description": "Branch or tag to install. Defaults to v1.0.0 for a reproducible release install.",
       "env_variable": "GITHUB_REF",
-      "default_value": "v0.3.0",
+      "default_value": "v1.0.0",
       "user_viewable": true,
       "user_editable": true,
       "rules": "required|string|min:1|max:100"

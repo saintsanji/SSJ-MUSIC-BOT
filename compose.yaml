@@ -5,9 +5,16 @@ services:
       args:
         INCLUDE_NODELINK: ${INCLUDE_NODELINK:-true}
         NODELINK_REPOSITORY: ${NODELINK_REPOSITORY:-PerformanC/NodeLink}
-        NODELINK_REF: ${NODELINK_REF:-main}
-    container_name: ssj-music-robot
+        NODELINK_REF: ${NODELINK_REF:-dev}
+    container_name: ${CONTAINER_NAME:-ssj-music-robot}
     init: true
     restart: unless-stopped
-    env_file:
-      - .env
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:-}
+      CLIENT_ID: ${CLIENT_ID:-}
+      GUILD_ID: ${GUILD_ID:-}
+      NODELINK_HOST: ${NODELINK_HOST:-127.0.0.1}
+      NODELINK_PORT: ${NODELINK_PORT:-3000}
+      NODELINK_PASS: ${NODELINK_PASS:-}
+      NODELINK_SECURE: ${NODELINK_SECURE:-false}
+      IDLE_DISCONNECT_SECONDS: ${IDLE_DISCONNECT_SECONDS:-300}

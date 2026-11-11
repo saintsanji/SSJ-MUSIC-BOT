@@ -6,13 +6,26 @@ NODELINK_DIR="${NODELINK_DIR:-${APP_DIR}/nodelink}"
 NODELINK_PID=""
 BOT_PID=""
 
-required=(DISCORD_TOKEN CLIENT_ID NODELINK_HOST NODELINK_PORT NODELINK_PASS)
+required=(DISCORD_TOKEN CLIENT_ID NODELINK_PASS)
+missing=()
 for variable in "${required[@]}"; do
-    if [[ -z "${!variable:-}" ]]; then
-        printf 'Startup error: required environment variable %s is not set.\n' "$variable" >&2
-        exit 1
+    value="${!variable:-}"
+    if [[ -z "${value//[[:space:]]/}" ]]; then
+        missing+=("$variable")
     fi
 done
+if ((${#missing[@]})); then
+    printf 'Startup error: required environment variable(s) missing or empty: %s.\n' "${missing[*]}" >&2
+    printf 'Set them in Docker Desktop Run, your Portainer Stack, or the Pelican/Pterodactyl startup variables.\n' >&2
+    exit 1
+fi
+
+nodeLinkHost="${NODELINK_HOST:-127.0.0.1}"
+nodeLinkHost="${nodeLinkHost//[[:space:]]/}"
+export NODELINK_HOST="${nodeLinkHost:-127.0.0.1}"
+export NODELINK_PORT="${NODELINK_PORT:-3000}"
+export NODELINK_SECURE="${NODELINK_SECURE:-false}"
+export IDLE_DISCONNECT_SECONDS="${IDLE_DISCONNECT_SECONDS:-300}"
 
 cleanup() {
     trap - EXIT INT TERM
