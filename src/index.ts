@@ -26,6 +26,7 @@ export class MusicBot extends Client {
                     host: appConfig.nodeLinkHost,
                     port: appConfig.nodeLinkPort,
                     secure: appConfig.nodeLinkSecure,
+                    requestSignalTimeoutMS: 30_000,
                     nodeType: NodeType.NodeLink,
                 }
             ],

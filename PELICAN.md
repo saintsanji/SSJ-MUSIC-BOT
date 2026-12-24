@@ -21,7 +21,7 @@ Set the egg variables in the server's Startup configuration:
 - `NODELINK_SECURE`: `true` when NodeLink uses TLS/WSS; otherwise `false`.
 - `IDLE_DISCONNECT_SECONDS`: how long the bot stays in voice after the queue empties; defaults to `300` seconds (5 minutes). Set to `0` to disconnect immediately. Allowed range: `0`–`2147483`.
 - `GITHUB_REPOSITORY`: public bot repository in `owner/repository` format. Defaults to `saintsanji/SSJ-MUSIC-BOT`.
-- `GITHUB_REF`: bot branch or tag to install. Defaults to the `v1.0.0` release tag.
+- `GITHUB_REF`: bot branch or tag to install. Defaults to the `v1.1.0` release tag.
 - `NODELINK_SOURCE_REPOSITORY`: embedded NodeLink repository, used for Option A. Defaults to `PerformanC/NodeLink`.
 - `NODELINK_SOURCE_REF`: embedded NodeLink branch or tag. Defaults to the upstream `dev` branch.
 
