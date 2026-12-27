@@ -1,13 +1,14 @@
 {
   "name": "ssj-music-robot",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "SSJ MUSIC ROBOT: a vibe-coded Discord music bot that just works.",
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
     "build": "tsc",
-    "deploy": "ts-node src/deploy-commands.ts"
+    "deploy": "ts-node src/deploy-commands.ts",
+    "test": "npm run build && node --test"
   },
   "dependencies": {
     "discord.js": "^14.16.3",

@@ -8,7 +8,7 @@ NodeLink service or connect to one hosted separately.
 ## Features
 
 - Search for and play music with `/play`
-- Manage playback with `/skip`, `/queue`, and `/stop`
+- Manage playback with `/pause`, `/resume`, `/skip`, `/queue`, `/move`, `/remove`, and `/stop`
 - Choose how long the bot stays in voice after the queue empties
 - Run with Docker or Pelican/Pterodactyl
 - Use embedded or external NodeLink
@@ -18,9 +18,20 @@ NodeLink service or connect to one hosted separately.
 | Command | Description |
 | --- | --- |
 | `/play <query>` | Search for music and add it to the queue |
+| `/pause` | Pause the current track |
+| `/resume` | Resume paused playback |
 | `/skip` | Skip the current track |
-| `/queue` | Show the current track and upcoming tracks |
+| `/queue [page]` | Show the current track and a page of upcoming tracks |
+| `/move <from> <to>` | Move an upcoming track to another queue position |
+| `/remove <position>` | Remove an upcoming track from the queue |
 | `/stop` | Clear the queue and leave the voice channel |
+
+Plain-text searches try Deezer, then SoundCloud, then YouTube. A NodeLink search
+prefix such as `dzsearch:` or `scsearch:` searches only that source; a failed
+explicit search does not fall back. Other documented NodeLink prefixes are
+accepted when supported by the client mapping and enabled in the NodeLink
+configuration. Use `mixcloud:` or `monochrome:` rather than the ambiguous
+`mcsearch:` prefix. Provider availability and credentials are managed by NodeLink.
 
 ## Getting started
 

@@ -4,6 +4,32 @@ import { readdirSync } from "fs";
 import { join } from "path";
 import { AppConfig, loadConfig } from "./config";
 
+const additionalNodeLinkSources = {
+    search: "search",
+    audiomack: "audiomack",
+    gaanasearch: "gaanasearch",
+    lfsearch: "lfsearch",
+    ncsearch: "ncsearch",
+    nicovideo: "nicovideo",
+    bilibili: "bilibili",
+    shsearch: "shsearch",
+    ebox: "ebox",
+    jukebox: "jukebox",
+    slsearch: "slsearch",
+    ntsearch: "ntsearch",
+    ihsearch: "ihsearch",
+    ausearch: "ausearch",
+    azsearch: "azsearch",
+    agsearch: "agsearch",
+    bksearch: "bksearch",
+    lmsearch: "lmsearch",
+    pipertts: "pipertts",
+    gtts: "gtts",
+    gdsearch: "gdsearch",
+    mixcloud: "mixcloud",
+    monochrome: "monochrome"
+};
+
 export class MusicBot extends Client {
     public lavalink: LavalinkManager;
     public commands = new Collection<string, any>();
@@ -37,7 +63,7 @@ export class MusicBot extends Client {
             autoSkip: true,
             playerOptions: {
                 clientBasedPositionUpdateInterval: 150,
-                defaultSearchPlatform: "ytsearch",
+                defaultSearchPlatform: "dzsearch",
                 onDisconnect: {
                     destroyPlayer: true
                 },
@@ -47,7 +73,10 @@ export class MusicBot extends Client {
             }
         });
 
-        this.lavalink.utils.SourcesRecord = NodeLinkDefaultSources as typeof this.lavalink.utils.SourcesRecord;
+        this.lavalink.utils.SourcesRecord = {
+            ...NodeLinkDefaultSources,
+            ...additionalNodeLinkSources
+        } as typeof this.lavalink.utils.SourcesRecord;
         this.lavalink.nodeManager.on("connect", (node) => {
             console.log(`Connected to NodeLink node ${node.options.host}:${node.options.port}.`);
         });

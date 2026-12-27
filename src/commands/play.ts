@@ -1,11 +1,12 @@
 import { ChatInputCommandInteraction, SlashCommandBuilder, GuildMember } from "discord.js";
 import { MusicBot } from "../index";
 import { NodeType } from "lavalink-client";
+import { getSearchAttempts } from "../music-helpers";
 
 export default {
     data: new SlashCommandBuilder()
         .setName("play")
-        .setDescription("Play a song from YouTube or a link")
+        .setDescription("Search across music sources or play a link")
         .addStringOption(option => 
             option.setName("query")
                 .setDescription("The song to play")
@@ -54,10 +55,40 @@ export default {
             if (!player.connected) await player.connect();
 
             stage = "searching NodeLink";
-            const res = await player.search({ query }, interaction.user);
+            if (/^mcsearch:/i.test(query)) {
+                return interaction.editReply("`mcsearch:` is ambiguous. Use `mixcloud:` or `monochrome:` to select a source.");
+            }
+            const hasExplicitSource = client.lavalink.utils.findSourceOfQuery(query) !== null;
+            const searchAttempts = getSearchAttempts(query, hasExplicitSource);
+            const searchFailures: string[] = [];
+            let res: Awaited<ReturnType<typeof player.search>> | undefined;
 
-            if (!res.tracks.length) {
-                return interaction.editReply("No results found!");
+            for (const searchQuery of searchAttempts) {
+                const source = searchQuery.includes(":") ? searchQuery.slice(0, searchQuery.indexOf(":")) : "link";
+                try {
+                    const searchResult = await player.search({ query: searchQuery }, interaction.user);
+                    if (searchResult.tracks.length) {
+                        res = searchResult;
+                        break;
+                    }
+                    if (searchResult.exception) {
+                        const detail = `${source}: ${searchResult.exception.message}`;
+                        searchFailures.push(detail);
+                        console.warn(`/play search returned an error on ${source}:`, searchResult.exception.message);
+                    }
+                } catch (error) {
+                    if (hasExplicitSource || searchAttempts.length === 1) throw error;
+                    const detail = error instanceof Error ? error.message : String(error);
+                    searchFailures.push(`${source}: ${detail}`);
+                    console.warn(`/play search failed on ${source}:`, error);
+                }
+            }
+
+            if (!res) {
+                const failureDetails = searchFailures.length
+                    ? ` Search errors: ${searchFailures.join("; ").slice(0, 1200)}`
+                    : "";
+                return interaction.editReply(`No playable results found.${failureDetails}`);
             }
 
             if (res.loadType === "playlist") {
