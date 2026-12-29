@@ -7,8 +7,9 @@ const {
     removeQueuedTrack
 } = require("../dist/music-helpers.js");
 
-test("plain text search uses Deezer, SoundCloud, then YouTube", () => {
+test("plain text search uses Monochrome, Deezer, SoundCloud, then YouTube", () => {
     assert.deepEqual(getSearchAttempts("artist song", false), [
+        "monochrome:artist song",
         "dzsearch:artist song",
         "scsearch:artist song",
         "ytsearch:artist song"
@@ -16,6 +17,7 @@ test("plain text search uses Deezer, SoundCloud, then YouTube", () => {
 });
 
 test("explicit provider searches and links are not rewritten or given fallbacks", () => {
+    assert.deepEqual(getSearchAttempts("monochrome:artist song", true), ["monochrome:artist song"]);
     assert.deepEqual(getSearchAttempts("dzsearch:artist song", true), ["dzsearch:artist song"]);
     assert.deepEqual(getSearchAttempts("https://example.com/song", false), ["https://example.com/song"]);
 });

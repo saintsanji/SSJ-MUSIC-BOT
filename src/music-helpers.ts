@@ -1,4 +1,4 @@
-export const DEFAULT_SEARCH_PREFIXES = ["dzsearch", "scsearch", "ytsearch"] as const;
+export const DEFAULT_SEARCH_PREFIXES = ["monochrome", "dzsearch", "scsearch", "ytsearch"] as const;
 
 export function getSearchAttempts(query: string, hasExplicitSource: boolean): string[] {
     if (hasExplicitSource || /^https?:\/\//i.test(query)) return [query];
