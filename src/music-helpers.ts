@@ -1,10 +1,3 @@
-export const DEFAULT_SEARCH_PREFIXES = ["monochrome", "dzsearch", "scsearch", "ytsearch"] as const;
-
-export function getSearchAttempts(query: string, hasExplicitSource: boolean): string[] {
-    if (hasExplicitSource || /^https?:\/\//i.test(query)) return [query];
-    return DEFAULT_SEARCH_PREFIXES.map(prefix => `${prefix}:${query}`);
-}
-
 export function moveQueuedTrack<T>(tracks: readonly T[], fromPosition: number, toPosition: number): T[] | null {
     if (
         !Number.isInteger(fromPosition) ||
