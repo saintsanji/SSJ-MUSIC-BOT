@@ -64,13 +64,6 @@ case "$host" in
         if [[ ! -f "${NODELINK_DIR}/config.ts" ]]; then
             cp "${APP_DIR}/nodelink.config.ts" "${NODELINK_DIR}/config.ts"
         fi
-        if ! grep -Fq 'config.sources.pandora.enabled = false;' "${NODELINK_DIR}/config.ts"; then
-            if ! grep -Fq 'export default config;' "${NODELINK_DIR}/config.ts"; then
-                printf 'Startup error: cannot disable Pandora in %s/config.ts; expected config export was not found.\n' "$NODELINK_DIR" >&2
-                exit 1
-            fi
-            sed -i '/^export default config;$/i config.sources.pandora.enabled = false;' "${NODELINK_DIR}/config.ts"
-        fi
         export NODELINK_SERVER_HOST=0.0.0.0
         export NODELINK_SERVER_PORT="$NODELINK_PORT"
         export NODELINK_SERVER_PASSWORD="$NODELINK_PASS"

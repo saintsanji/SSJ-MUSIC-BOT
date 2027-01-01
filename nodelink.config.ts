@@ -1,4 +1,4 @@
-import defaults from "./config.default.ts";
+import { config as defaults } from "./config.default.ts";
 
 const config = structuredClone(defaults);
 config.server.host = process.env.NODELINK_SERVER_HOST ?? "0.0.0.0";
